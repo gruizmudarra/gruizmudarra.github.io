@@ -1,0 +1,83 @@
+---
+import { PROJECTS } from "../data/projects";
+import ProjectCard from "./ProjectCard.astro";
+
+const indexed = PROJECTS.map((p, i) => ({ p, i }));
+const featured = indexed.filter(({ p }) => p.featured);
+const rest = indexed.filter(({ p }) => !p.featured);
+---
+
+<section class="section" id="proyectos">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<span class="idx">04 — Proyectos</span>
+			<h2>Proyectos destacados</h2>
+			<p>Una selección de cosas que he construido. Haz clic en cualquiera para ver el detalle.</p>
+		</div>
+		<div class="projects-grid" id="projectsGrid">
+			{
+				featured.length > 0 && (
+					<div class="projects-carousel">
+						<div class="carousel-track-wrap">
+							<div class="carousel-track" id="carouselTrack">
+								{featured.map(({ p, i }) => (
+									<ProjectCard project={p} index={i} />
+								))}
+							</div>
+						</div>
+						<div class="carousel-arrows">
+							<button class="carousel-arrow" id="carouselPrev" aria-label="Anterior" disabled>
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+									<path d="M19 12H5M11 6l-6 6 6 6" />
+								</svg>
+							</button>
+							<div class="carousel-dots" id="carouselDots">
+								{featured.map((_, idx) => (
+									<button
+										class={`carousel-dot${idx === 0 ? " active" : ""}`}
+										data-idx={idx}
+										aria-label={`Slide ${idx + 1}`}
+									/>
+								))}
+							</div>
+							<button class="carousel-arrow" id="carouselNext" aria-label="Siguiente">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+									<path d="M5 12h14M13 6l6 6-6 6" />
+								</svg>
+							</button>
+						</div>
+					</div>
+				)
+			}
+			{
+				rest.length > 0 && (
+					<div class="projects-more">
+						<p class="projects-more-header">Más proyectos</p>
+						{rest.map(({ p, i }, idx) => (
+							<article class="project-list-row reveal" data-i={i} style={`transition-delay:${idx * 0.05}s`}>
+								<span class="plr-num">{String(i + 1).padStart(2, "0")}</span>
+								<div class="plr-body">
+									<h3>{p.title}</h3>
+									<div class="plr-kicker">{p.kicker}</div>
+								</div>
+								<div class="tags plr-tags">
+									{p.tags.slice(0, 2).map((t) => (
+										<span class="tag">{t}</span>
+									))}
+								</div>
+								<svg class="plr-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+									<path d="M5 12h14M13 6l6 6-6 6" />
+								</svg>
+							</article>
+						))}
+					</div>
+				)
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	import { initCarousel } from "../scripts/carousel";
+	initCarousel();
+</script>

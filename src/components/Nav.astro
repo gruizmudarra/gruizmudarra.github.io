@@ -1,0 +1,49 @@
+---
+---
+
+<header class="nav">
+	<div class="nav-inner">
+		<a href="#inicio" class="brand"><span class="dot"></span>Germán Ruiz</a>
+		<button class="nav-toggle" aria-label="Menú" id="navToggle">
+			<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+				><path d="M3 6h18M3 12h18M3 18h18"></path></svg
+			>
+		</button>
+		<nav class="nav-links" id="navLinks">
+			<a href="#sobre-mi">Sobre mí</a>
+			<a href="#habilidades">Habilidades</a>
+			<a href="#experiencia">Experiencia</a>
+			<a href="#proyectos">Proyectos</a>
+			<a href="#educacion">Educación</a>
+			<a href="#contacto">Contacto</a>
+			<a href="#" class="nav-cta">Descargar CV</a>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const navLinks = document.getElementById("navLinks")!;
+	document.getElementById("navToggle")!.addEventListener("click", () => navLinks.classList.toggle("open"));
+	navLinks.addEventListener("click", (e) => {
+		if ((e.target as HTMLElement).tagName === "A") navLinks.classList.remove("open");
+	});
+
+	const sections = [...document.querySelectorAll<HTMLElement>("main section[id]")];
+	const navItems = [...document.querySelectorAll<HTMLAnchorElement>(".nav-links a[href^='#']")];
+	const navSpy = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((en) => {
+				if (en.isIntersecting) {
+					const id = en.target.id;
+					navItems.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+				}
+			});
+		},
+		{ threshold: 0.4 },
+	);
+	sections.forEach((s) => navSpy.observe(s));
+
+	document.querySelectorAll<HTMLElement>("section[id]").forEach((s) => {
+		s.style.scrollMarginTop = "72px";
+	});
+</script>

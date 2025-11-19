@@ -1,0 +1,226 @@
+---
+import { Image } from "astro:assets";
+import AboutMe from "../assets/about_me.webp";
+---
+
+<section class="hero" id="inicio">
+	<div class="hero-bg" aria-hidden="true">
+		<div class="hero-shapes">
+			<span class="icon i1" style="--c:var(--c-blue)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><rect x="7" y="7" width="10" height="10" rx="1.5"></rect><path
+						d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"></path></svg
+				></span
+			>
+			<span class="icon i2" style="--c:var(--c-coral)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><path
+						d="M12 2c3 1.5 4.5 4.8 4.5 8.5 0 2.2-.7 4.3-1.8 6L12 19l-2.7-2.5c-1.1-1.7-1.8-3.8-1.8-6C7.5 6.8 9 3.5 12 2Z"
+					></path><circle cx="12" cy="9.5" r="1.6"></circle><path d="M9.3 17 7 20l2.5-.6M14.7 17 17 20l-2.5-.6"
+					></path></svg
+				></span
+			>
+			<span class="icon i3" style="--c:var(--c-green)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><path
+						d="M14.5 5.5a3.7 3.7 0 0 0-5 4.9l-6 6a1.6 1.6 0 0 0 2.3 2.3l6-6a3.7 3.7 0 0 0 4.9-5l-2.4 2.4-2-2 2.2-2.6Z"
+					></path></svg
+				></span
+			>
+			<span class="icon i4" style="--c:var(--c-amber)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M9 20h6M12 16v4"></path></svg
+				></span
+			>
+			<span class="icon i5" style="--c:var(--c-purple)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><circle cx="12" cy="12" r="3.2"></circle><path
+						d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"
+					></path></svg
+				></span
+			>
+			<span class="icon i6" style="--c:var(--c-cyan)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><rect x="5" y="8" width="14" height="11" rx="2"></rect><path d="M9 8V6a3 3 0 0 1 6 0v2"
+					></path><circle cx="9.5" cy="13" r="1"></circle><circle cx="14.5" cy="13" r="1"></circle></svg
+				></span
+			>
+			<span class="icon i7" style="--c:var(--c-blue)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><path d="m9 8-4 4 4 4M15 8l4 4-4 4"></path></svg
+				></span
+			>
+			<span class="icon i8" style="--c:var(--c-purple)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><circle cx="12" cy="5" r="1.3"></circle><path
+						d="M12 6.3V8M4 11.5v3M20 11.5v3"
+					></path><rect x="6" y="8" width="12" height="10" rx="2.5"></rect><circle
+						cx="9.5"
+						cy="13"
+						r="1"
+					></circle><circle cx="14.5" cy="13" r="1"></circle><path d="M9.5 16.5h5"></path></svg
+				></span
+			>
+			<span class="icon i9" style="--c:var(--c-green)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><path
+						d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"
+					></path><circle cx="12" cy="12" r="3"></circle></svg
+				></span
+			>
+			<span class="icon i10" style="--c:var(--c-cyan)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><path
+						d="M3.5 8.5a13 13 0 0 1 17 0M6.5 12.5a8.5 8.5 0 0 1 11 0M9.7 16.3a4 4 0 0 1 4.6 0"
+					></path><circle cx="12" cy="19" r="1"></circle></svg
+				></span
+			>
+			<span class="icon i11" style="--c:var(--c-amber)"
+				><svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><path
+						d="M7 18h10a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7.2 8.1 4 4 0 0 0 7 18Z"
+					></path></svg
+				></span
+			>
+		</div>
+	</div>
+	<div class="wrap hero-grid">
+		<div class="reveal hero-copy">
+			<span class="eyebrow">Robótica · Visión por Computador · IoT Industrial</span>
+			<h1>Germán Ruiz</h1>
+			<p class="role">Soy <span class="typed" id="typed"></span><span class="caret"></span></p>
+			<p class="lead">
+				Diseño <strong>sistemas completos</strong> — desde electrónica personalizada hasta conectividad
+				en la nube — conectando la investigación de vanguardia con ingeniería práctica que genera
+				impacto medible.
+			</p>
+			<div class="hero-actions">
+				<a href="#proyectos" class="btn primary">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+						><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+					>
+					Ver proyectos
+				</a>
+				<a href="#contacto" class="btn">Contacto</a>
+			</div>
+			<div class="social-row">
+				<a href="https://github.com/grmnlabs" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"
+					><svg viewBox="0 0 24 24" fill="currentColor"
+						><path
+							d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1 .8-.2 1.7-.3 2.5-.3.8 0 1.7.1 2.5.3 1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .3.3.6.9.6 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.8-5.1 6.8-9.6C22 6.6 17.5 2 12 2Z"
+						></path></svg
+					></a
+				>
+				<a
+					href="https://linkedin.com/in/gruizmudarra"
+					target="_blank"
+					rel="noopener"
+					aria-label="LinkedIn"
+					title="LinkedIn"
+					><svg viewBox="0 0 24 24" fill="currentColor"
+						><path
+							d="M4.98 3.5C4.98 4.9 3.9 6 2.5 6S0 4.9 0 3.5 1.1 1 2.5 1s2.48 1.1 2.48 2.5ZM.2 8h4.6v14H.2V8Zm7.5 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9V22h-4.6v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22H7.7V8Z"
+						></path></svg
+					></a
+				>
+				<a
+					href="https://fosstodon.org/@gruizmudarra"
+					target="_blank"
+					rel="noopener"
+					aria-label="Mastodon"
+					title="Mastodon"
+					><svg viewBox="0 0 24 24" fill="currentColor"
+						><path
+							d="M21.3 8c-.3-2.4-2.4-4.3-4.8-4.6C15.2 3.2 13.6 3 12 3s-3.2.2-4.5.4C5.1 3.7 3 5.6 2.7 8c-.2 1.5-.2 3 0 4.6.3 2.4 2.4 4.3 4.8 4.6 1.3.2 2.6.3 3.9.3.7 0 1.4 0 2.1-.1l.1 1.8c1.6.4 3.1.6 4.6.6V17c1.9-1.3 2.9-3.5 3.1-5.8.1-1.1.1-2.1-.1-3.2Zm-3 5.5h-2v-4c0-.9-.4-1.4-1.2-1.4-.9 0-1.3.5-1.3 1.6v2.3h-2V9.7c0-1.1-.4-1.6-1.3-1.6-.8 0-1.2.5-1.2 1.4v4h-2V9.5c0-1.7 1-2.6 2.6-2.6.9 0 1.6.4 2.1 1.1l.5.8.5-.8c.5-.7 1.2-1.1 2.1-1.1 1.6 0 2.6.9 2.6 2.6v4Z"
+						></path></svg
+					></a
+				>
+			</div>
+		</div>
+		<div class="hero-photo reveal">
+			<Image src={AboutMe} alt="Germán Ruiz" width={640} height={800} />
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero-photo :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center top;
+	}
+</style>
+
+<script>
+	import { initTypewriter } from "../scripts/typewriter";
+	import { initHeroIcons } from "../scripts/hero-icons";
+	initTypewriter("typed");
+	initHeroIcons();
+</script>

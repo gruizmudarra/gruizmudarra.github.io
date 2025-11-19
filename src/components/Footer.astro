@@ -1,11 +1,8 @@
 ---
-const today = new Date();
-import SocialLinks from "./SocialLinks.astro";
+const year = new Date().getFullYear();
 ---
 
-<footer
-	class="pt-8 px-4 pb-24 bg-gradient-to-b from-gray-100 to-gray-200 text-gray-600 text-center"
->
-	&copy; {today.getFullYear()} Germán Ruiz. Todos los derechos reservados.
-	<SocialLinks />
+<footer class="footer wrap">
+	<span>© {year} Germán Ruiz. Todos los derechos reservados.</span>
+	<span>grmn-labs</span>
 </footer>
