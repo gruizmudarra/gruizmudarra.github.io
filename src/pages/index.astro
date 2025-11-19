@@ -1,40 +1,71 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PostsCarousel from "../components/PostsCarousel.astro";
-import AboutHeroImage from "../assets/about_me.webp";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Skills from "../components/Skills.astro";
+import Timeline from "../components/Timeline.astro";
+import Projects from "../components/Projects.astro";
+import Contact from "../components/Contact.astro";
+import ProjectDetail from "../components/ProjectDetail.astro";
+import Footer from "../components/Footer.astro";
+
+const experiencia = [
+	{
+		when: "2018 — 2020",
+		title: "Autonomous Driving Challenge",
+		place: "Equipo universitario · UPC · CARNET · SEAT",
+		body: "Durante dos años desarrollé sistemas de conducción autónoma para un coche eléctrico a escala 1:10 en una competición interuniversitaria, enfrentando un circuito urbano con intersecciones y rotondas.",
+	},
+	{
+		when: "AAAA — AAAA",
+		title: "Puesto · Empresa",
+		place: "Reemplazar con tu experiencia (LinkedIn)",
+		body: "Añade aquí tu rol más reciente: responsabilidades, tecnologías y un logro medible.",
+		placeholder: true,
+	},
+	{
+		when: "AAAA — AAAA",
+		title: "Puesto · Empresa",
+		place: "Reemplazar con tu experiencia (LinkedIn)",
+		body: "Otro puesto o prácticas relevantes. Mantén las descripciones cortas y orientadas a resultados.",
+		placeholder: true,
+	},
+];
+
+const educacion = [
+	{
+		when: "Grado",
+		title: "Ingeniería en Mecatrónica",
+		place: "Universidad · Nombre",
+		body: "Trabajo Fin de Grado: planificación de trayectorias y toma de decisiones para un vehículo autónomo en intersecciones (proyecto ADIR).",
+	},
+	{
+		when: "AAAA — AAAA",
+		title: "Formación adicional",
+		place: "Institución · Nombre",
+		body: "Cursos, certificaciones o másteres relevantes. Edita o elimina esta entrada.",
+		placeholder: true,
+	},
+];
 ---
 
 <BaseLayout>
-	<section class="px-4 py-8 max-w-[80ch] mx-auto">
-		<div class="w-full mb-8">
-			<img src={AboutHeroImage.src} alt="About me" />
-		</div>
-		<div class="max-w-[65ch] mx-auto leading-relaxed">
-			<p>
-				<strong>Ingeniero en Mecatrónica</strong> especializado en <em
-					class="italic">robótica</em
-				>, <em class="italic">visión por computador</em> e <em
-					class="italic">IoT industrial</em
-				>. Experiencia en el diseño de <strong
-					>sistemas completos</strong
-				> - desde electrónica personalizada hasta conectividad en la nube
-				- con dominio de <code>C</code> y <code>Rust</code> para sistemas
-				embebidos, y <code>Python</code> para análisis de datos y prototipado
-				rápido.
-				<strong
-					>Apasionado por conectar la investigación de vanguardia con
-					soluciones de ingeniería prácticas</strong
-				>, creando sistemas fiables que generan un <em class="italic"
-					>impacto medible</em
-				> y que mejoren la vida de las personas, mientras exploro continuamente
-				tecnologías emergentes en <strong>robótica</strong>, <strong
-					>IoT</strong
-				> y
-				<strong>aprendizaje automático</strong>.
-			</p>
-		</div>
-	</section>
-
-	<!-- Pinned Posts Carousel Section -->
-	<PostsCarousel />
+	<Nav />
+	<main>
+		<Hero />
+		<About />
+		<Skills />
+		<Timeline id="experiencia" idx="03 — Experiencia" heading="Experiencia" items={experiencia} />
+		<Projects />
+		<Timeline id="educacion" idx="05 — Educación" heading="Formación" items={educacion} />
+		<Contact />
+	</main>
+	<Footer />
+	<ProjectDetail />
 </BaseLayout>
+
+<script>
+	import { initScrollReveal } from "../scripts/scroll-reveal";
+	initScrollReveal();
+</script>

@@ -1,0 +1,68 @@
+---
+import { PROJECTS } from "../data/projects";
+---
+
+<div class="detail-view" id="detailView" aria-hidden="true">
+	<header class="detail-nav">
+		<button class="detail-back" id="detailBack" aria-label="Volver a proyectos">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+				><path d="M19 12H5M11 6l-6 6 6 6"></path></svg
+			>
+			<span>Proyectos</span>
+		</button>
+		<span class="detail-nav-title" id="detailNavTitle" aria-hidden="true"></span>
+		<div class="detail-nav-gap"></div>
+	</header>
+	<div class="detail-scroll" id="detailScroll">
+		{
+			PROJECTS.map((p, i) => (
+				<div class="detail-panel" data-project-id={i} hidden>
+					<div class="detail-hero">
+						<div class="ph" data-label={`Proyecto ${String(i + 1).padStart(2, "0")} · captura`} />
+					</div>
+					<div class="detail-body">
+						<div class="detail-main">
+							<span class="eyebrow">{p.kicker}</span>
+							<h1 class="detail-title">{p.title}</h1>
+							<p class="detail-lead">{p.desc}</p>
+							{p.sections.length > 0 && (
+								<div class="detail-sections">
+									{p.sections.map((s) => (
+										<div class="detail-section-item">
+											<h4>{s.label}</h4>
+											<p>{s.body}</p>
+										</div>
+									))}
+								</div>
+							)}
+						</div>
+						<aside class="detail-side">
+							<div class="detail-stack">
+								<p class="detail-label">Stack</p>
+								<div class="tags">
+									{p.tags.map((t) => (
+										<span class="tag">{t}</span>
+									))}
+								</div>
+							</div>
+							{p.links.length > 0 && (
+								<div class="detail-links">
+									{p.links.map(([label, href], idx) => (
+										<a href={href} target="_blank" rel="noopener" class={`btn ${idx === 0 ? "primary" : ""}`}>
+											{label}
+										</a>
+									))}
+								</div>
+							)}
+						</aside>
+					</div>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	import { initDetailView } from "../scripts/detail-view";
+	initDetailView();
+</script>

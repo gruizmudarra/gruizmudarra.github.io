@@ -1,0 +1,32 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+	project: Project;
+	index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<article class="project project-featured reveal" data-i={index}>
+	<div class="project-media">
+		<div class="ph" data-label={`Proyecto ${String(index + 1).padStart(2, "0")} · captura`}></div>
+	</div>
+	<div class="project-body">
+		<div class="tags">
+			{project.tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}
+		</div>
+		<h3>{project.title}</h3>
+		<p>{project.short}</p>
+		<div class="project-foot">
+			<span>{project.kicker}</span>
+			<span class="open">
+				Ver detalle
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+					><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+				>
+			</span>
+		</div>
+	</div>
+</article>
