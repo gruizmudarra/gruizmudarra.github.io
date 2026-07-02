@@ -541,25 +541,29 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-.detail-lead {
+/* Prose (markdown-rendered project body):
+   paragraphs before the first h2 read as the lead;
+   each h2 opens a bordered section like the old .detail-section-item */
+.detail-prose p {
   font-size: clamp(15.5px, 2vw, 17.5px);
   color: var(--fg-muted); line-height: 1.75;
+  margin: 0 0 1em;
 }
-
-/* Sections */
-.detail-sections { margin-top: 36px; display: flex; flex-direction: column; gap: 0; }
-.detail-section-item {
-  border-top: 1px solid var(--border);
-  padding: 22px 0;
-}
-.detail-section-item:last-child { border-bottom: 1px solid var(--border); }
-.detail-section-item h4 {
-  font-family: var(--font-mono); font-size: 11px;
+.detail-prose p:last-child { margin-bottom: 0; }
+.detail-prose h2 {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
   letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 10px;
+  color: var(--accent);
+  border-top: 1px solid var(--border);
+  margin: 22px 0 10px; padding-top: 22px;
 }
-.detail-section-item p {
-  font-size: 15.5px; color: var(--fg-muted); line-height: 1.72;
+.detail-prose h2:first-of-type { margin-top: 36px; }
+.detail-prose h2 ~ p {
+  font-size: 15.5px; line-height: 1.72;
+}
+.detail-prose:has(h2) {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 22px;
 }
 
 /* Side column */

@@ -1,8 +1,8 @@
 ---
-import type { Project } from "../data/projects";
+import type { CollectionEntry } from "astro:content";
 
 interface Props {
-	project: Project;
+	project: CollectionEntry<"projects">;
 	index: number;
 }
 
@@ -15,12 +15,12 @@ const { project, index } = Astro.props;
 	</div>
 	<div class="project-body">
 		<div class="tags">
-			{project.tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}
+			{project.data.tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}
 		</div>
-		<h3>{project.title}</h3>
-		<p>{project.short}</p>
+		<h3>{project.data.title}</h3>
+		<p>{project.data.short}</p>
 		<div class="project-foot">
-			<span>{project.kicker}</span>
+			<span>{project.data.kicker}</span>
 			<span class="open">
 				Ver detalle
 				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
