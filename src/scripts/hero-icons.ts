@@ -6,6 +6,7 @@ interface IconState {
 	vy: number;
 	w: number;
 	h: number;
+	speed: number;
 }
 
 interface Rect {
@@ -30,51 +31,73 @@ function getTextObstacle(container: HTMLElement, textEl: HTMLElement): Rect {
 	};
 }
 
-// Si el icono invade el rectángulo del texto, lo empuja fuera. Solo escapa
-// en horizontal si de verdad cabe al lado del texto (layout de 2 columnas
-// en desktop); si no hay hueco lateral (una columna en móvil/tablet, donde
-// el texto ocupa casi todo el ancho), escapa siempre en vertical, que es
-// donde el hero (min-height: 100vh) siempre tiene sobra de espacio.
-function resolveTextCollision(s: IconState, obstacle: Rect, bounds: DOMRect) {
-	const iconCx = s.x + s.w / 2;
-	const iconCy = s.y + s.h / 2;
-	const obsCx = obstacle.x + obstacle.w / 2;
-	const obsCy = obstacle.y + obstacle.h / 2;
+// Colisión elástica entre dos iconos (masas iguales, aproximados como
+// círculos): si se solapan, los separa y les intercambia la componente de
+// velocidad a lo largo de la normal de contacto.
+function resolveIconCollision(a: IconState, b: IconState) {
+	const acx = a.x + a.w / 2;
+	const acy = a.y + a.h / 2;
+	const bcx = b.x + b.w / 2;
+	const bcy = b.y + b.h / 2;
+	const dx = bcx - acx;
+	const dy = bcy - acy;
+	const minDist = (a.w + b.w) / 4 + (a.h + b.h) / 4;
+	const dist = Math.hypot(dx, dy);
+	if (dist === 0 || dist >= minDist) return;
 
-	const dx = iconCx - obsCx;
-	const dy = iconCy - obsCy;
-	const combinedHalfW = s.w / 2 + obstacle.w / 2;
-	const combinedHalfH = s.h / 2 + obstacle.h / 2;
+	const nx = dx / dist;
+	const ny = dy / dist;
+	const overlap = minDist - dist;
+	a.x -= (nx * overlap) / 2;
+	a.y -= (ny * overlap) / 2;
+	b.x += (nx * overlap) / 2;
+	b.y += (ny * overlap) / 2;
 
-	if (combinedHalfW - Math.abs(dx) <= 0 || combinedHalfH - Math.abs(dy) <= 0) return;
+	const avn = a.vx * nx + a.vy * ny;
+	const bvn = b.vx * nx + b.vy * ny;
+	const diff = bvn - avn;
+	a.vx += diff * nx;
+	a.vy += diff * ny;
+	b.vx -= diff * nx;
+	b.vy -= diff * ny;
+}
 
-	const leftSpace = Math.max(obstacle.x, 0);
-	const rightSpace = Math.max(bounds.width - (obstacle.x + obstacle.w), 0);
+// Si el icono invade el rectángulo del obstáculo, lo empuja fuera por el eje
+// de menor solape (vector de traslación mínima). Así siempre sale por el borde
+// más cercano con un desplazamiento pequeño — nada de teletransportarlo al
+// lado opuesto, que era lo que provocaba los "saltos" ocasionales.
+function resolveObstacleCollision(s: IconState, obstacle: Rect) {
+	const dx = s.x + s.w / 2 - (obstacle.x + obstacle.w / 2);
+	const dy = s.y + s.h / 2 - (obstacle.y + obstacle.h / 2);
+	const overlapX = s.w / 2 + obstacle.w / 2 - Math.abs(dx);
+	const overlapY = s.h / 2 + obstacle.h / 2 - Math.abs(dy);
 
-	if (dx < 0 && s.w <= leftSpace) {
-		s.x = obstacle.x - s.w;
-		s.vx = -Math.abs(s.vx);
-		return;
+	if (overlapX <= 0 || overlapY <= 0) return;
+
+	if (overlapX < overlapY) {
+		if (dx < 0) {
+			s.x -= overlapX;
+			s.vx = -Math.abs(s.vx);
+		} else {
+			s.x += overlapX;
+			s.vx = Math.abs(s.vx);
+		}
+	} else {
+		if (dy < 0) {
+			s.y -= overlapY;
+			s.vy = -Math.abs(s.vy);
+		} else {
+			s.y += overlapY;
+			s.vy = Math.abs(s.vy);
+		}
 	}
-	if (dx >= 0 && s.w <= rightSpace) {
-		s.x = obstacle.x + obstacle.w;
-		s.vx = Math.abs(s.vx);
-		return;
-	}
-
-	const topSpace = Math.max(obstacle.y, 0);
-	if (dy < 0 && s.h <= topSpace) {
-		s.y = obstacle.y - s.h;
-		s.vy = -Math.abs(s.vy);
-		return;
-	}
-	s.y = Math.min(obstacle.y + obstacle.h, Math.max(bounds.height - s.h, 0));
-	s.vy = Math.abs(s.vy);
 }
 
 export function initHeroIcons() {
 	const container = document.querySelector<HTMLElement>(".hero-shapes");
-	const textEl = document.querySelector<HTMLElement>(".hero-copy");
+	// .hero-grid envuelve texto + foto: un único obstáculo cubre ambos, así los
+	// iconos rebotan en el bloque de contenido y no pasan por debajo de la foto.
+	const textEl = document.querySelector<HTMLElement>(".hero-grid");
 	if (!container || !textEl) return;
 
 	const icons = [...container.querySelectorAll<HTMLElement>(".icon")];
@@ -83,15 +106,25 @@ export function initHeroIcons() {
 	let bounds = container.getBoundingClientRect();
 	let obstacle = getTextObstacle(container, textEl);
 
-	const states: IconState[] = icons.map((el) => {
+	// Reparto homogéneo: una celda de rejilla por icono (dimensionada según el
+	// aspect ratio del hero) en vez de puro azar, que tiende a amontonar.
+	const aspect = bounds.width / bounds.height || 1;
+	const cols = Math.max(1, Math.round(Math.sqrt(icons.length * aspect)));
+	const rows = Math.max(1, Math.ceil(icons.length / cols));
+	const cellW = bounds.width / cols;
+	const cellH = bounds.height / rows;
+
+	const states: IconState[] = icons.map((el, i) => {
 		const w = el.offsetWidth;
 		const h = el.offsetHeight;
-		const x = Math.random() * Math.max(bounds.width - w, 0);
-		const y = Math.random() * Math.max(bounds.height - h, 0);
+		const cellX = (i % cols) * cellW;
+		const cellY = Math.floor(i / cols) * cellH;
+		const x = cellX + Math.random() * Math.max(cellW - w, 0);
+		const y = cellY + Math.random() * Math.max(cellH - h, 0);
 		const angle = Math.random() * Math.PI * 2;
 		const speed = 16 + Math.random() * 14; // px/s
-		const s: IconState = { el, x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, w, h };
-		resolveTextCollision(s, obstacle, bounds);
+		const s: IconState = { el, x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, w, h, speed };
+		resolveObstacleCollision(s, obstacle);
 		el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0)`;
 		return s;
 	});
@@ -131,10 +164,25 @@ export function initHeroIcons() {
 				s.vy = -Math.abs(s.vy);
 			}
 
-			resolveTextCollision(s, obstacle, bounds);
+			resolveObstacleCollision(s, obstacle);
 			s.x = Math.min(Math.max(s.x, 0), limitX);
 			s.y = Math.min(Math.max(s.y, 0), limitY);
+		}
 
+		for (let i = 0; i < states.length; i++) {
+			for (let j = i + 1; j < states.length; j++) {
+				resolveIconCollision(states[i], states[j]);
+			}
+		}
+
+		for (const s of states) {
+			// Renormalizar la velocidad a la propia de cada icono: los choques
+			// solo cambian la dirección, nunca frenan (energía constante por icono).
+			const sp = Math.hypot(s.vx, s.vy);
+			if (sp > 0) {
+				s.vx = (s.vx / sp) * s.speed;
+				s.vy = (s.vy / sp) * s.speed;
+			}
 			s.el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0)`;
 		}
 		raf = requestAnimationFrame(tick);

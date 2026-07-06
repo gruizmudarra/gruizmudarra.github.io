@@ -817,6 +817,7 @@ body::before {
 .icon.i9 { width: 34px; height: 34px; }
 .icon.i10 { width: 42px; height: 42px; }
 .icon.i11 { width: 36px; height: 36px; }
+.icon.i12 { width: 40px; height: 40px; }
 
 @media (prefers-reduced-motion: reduce) {
   .brand .dot { animation: none; }
