@@ -1,10 +1,11 @@
 ---
-import { PROJECTS } from "../data/projects";
+import { getCollection } from "astro:content";
 import ProjectCard from "./ProjectCard.astro";
 
-const indexed = PROJECTS.map((p, i) => ({ p, i }));
-const featured = indexed.filter(({ p }) => p.featured);
-const rest = indexed.filter(({ p }) => !p.featured);
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const indexed = projects.map((p, i) => ({ p, i }));
+const featured = indexed.filter(({ p }) => p.data.featured);
+const rest = indexed.filter(({ p }) => !p.data.featured);
 ---
 
 <section class="section" id="proyectos">
@@ -57,11 +58,11 @@ const rest = indexed.filter(({ p }) => !p.featured);
 							<article class="project-list-row reveal" data-i={i} style={`transition-delay:${idx * 0.05}s`}>
 								<span class="plr-num">{String(i + 1).padStart(2, "0")}</span>
 								<div class="plr-body">
-									<h3>{p.title}</h3>
-									<div class="plr-kicker">{p.kicker}</div>
+									<h3>{p.data.title}</h3>
+									<div class="plr-kicker">{p.data.kicker}</div>
 								</div>
 								<div class="tags plr-tags">
-									{p.tags.slice(0, 2).map((t) => (
+									{p.data.tags.slice(0, 2).map((t) => (
 										<span class="tag">{t}</span>
 									))}
 								</div>

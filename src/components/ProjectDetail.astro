@@ -1,8 +1,11 @@
 ---
-import { PROJECTS } from "../data/projects";
+import { getCollection, render } from "astro:content";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(projects.map((p) => render(p)));
 ---
 
-<div class="detail-view" id="detailView" aria-hidden="true">
+<div class="detail-view" id="detailView" aria-hidden="true" inert>
 	<header class="detail-nav">
 		<button class="detail-back" id="detailBack" aria-label="Volver a proyectos">
 			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -15,49 +18,44 @@ import { PROJECTS } from "../data/projects";
 	</header>
 	<div class="detail-scroll" id="detailScroll">
 		{
-			PROJECTS.map((p, i) => (
-				<div class="detail-panel" data-project-id={i} hidden>
-					<div class="detail-hero">
-						<div class="ph" data-label={`Proyecto ${String(i + 1).padStart(2, "0")} · captura`} />
-					</div>
-					<div class="detail-body">
-						<div class="detail-main">
-							<span class="eyebrow">{p.kicker}</span>
-							<h1 class="detail-title">{p.title}</h1>
-							<p class="detail-lead">{p.desc}</p>
-							{p.sections.length > 0 && (
-								<div class="detail-sections">
-									{p.sections.map((s) => (
-										<div class="detail-section-item">
-											<h4>{s.label}</h4>
-											<p>{s.body}</p>
-										</div>
-									))}
-								</div>
-							)}
+			projects.map((p, i) => {
+				const { Content } = rendered[i];
+				return (
+					<div class="detail-panel" data-project-id={i} hidden>
+						<div class="detail-hero">
+							<div class="ph" data-label={`Proyecto ${String(i + 1).padStart(2, "0")} · captura`} />
 						</div>
-						<aside class="detail-side">
-							<div class="detail-stack">
-								<p class="detail-label">Stack</p>
-								<div class="tags">
-									{p.tags.map((t) => (
-										<span class="tag">{t}</span>
-									))}
+						<div class="detail-body">
+							<div class="detail-main">
+								<span class="eyebrow">{p.data.kicker}</span>
+								<h1 class="detail-title">{p.data.title}</h1>
+								<div class="detail-prose">
+									<Content />
 								</div>
 							</div>
-							{p.links.length > 0 && (
-								<div class="detail-links">
-									{p.links.map(([label, href], idx) => (
-										<a href={href} target="_blank" rel="noopener" class={`btn ${idx === 0 ? "primary" : ""}`}>
-											{label}
-										</a>
-									))}
+							<aside class="detail-side">
+								<div class="detail-stack">
+									<p class="detail-label">Stack</p>
+									<div class="tags">
+										{p.data.tags.map((t) => (
+											<span class="tag">{t}</span>
+										))}
+									</div>
 								</div>
-							)}
-						</aside>
+								{p.data.links.length > 0 && (
+									<div class="detail-links">
+										{p.data.links.map(([label, href], idx) => (
+											<a href={href} target="_blank" rel="noopener" class={`btn ${idx === 0 ? "primary" : ""}`}>
+												{label}
+											</a>
+										))}
+									</div>
+								)}
+							</aside>
+						</div>
 					</div>
-				</div>
-			))
+				);
+			})
 		}
 	</div>
 </div>
