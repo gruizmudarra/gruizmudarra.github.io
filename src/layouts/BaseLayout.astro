@@ -1,6 +1,12 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+import "@fontsource-variable/baloo-2";
+import "@fontsource-variable/nunito";
+import "@fontsource-variable/jetbrains-mono";
+import baloo2Url from "@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2?url";
+import nunitoUrl from "@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url";
+import jetbrainsUrl from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import "../styles/theme.css";
 
 export interface Props {
@@ -15,12 +21,9 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
 <html lang="es" data-theme="channel">
 	<head>
 		<BaseHead title={title} description={description} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap"
-			rel="stylesheet"
-		/>
+		<link rel="preload" as="font" type="font/woff2" href={baloo2Url} crossorigin />
+		<link rel="preload" as="font" type="font/woff2" href={nunitoUrl} crossorigin />
+		<link rel="preload" as="font" type="font/woff2" href={jetbrainsUrl} crossorigin />
 	</head>
 	<body>
 		<slot />

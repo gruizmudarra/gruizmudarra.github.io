@@ -18,6 +18,7 @@ export function initDetailView() {
 		detailScroll!.scrollTop = 0;
 		detailView!.classList.add("open");
 		detailView!.setAttribute("aria-hidden", "false");
+		detailView!.inert = false;
 		document.body.style.overflow = "hidden";
 
 		history.pushState({ project: i }, "", `#proyecto-${i}`);
@@ -27,6 +28,7 @@ export function initDetailView() {
 	function closeDetail(pushState = true) {
 		detailView!.classList.remove("open");
 		detailView!.setAttribute("aria-hidden", "true");
+		detailView!.inert = true;
 		document.body.style.overflow = "";
 		if (pushState) history.pushState(null, "", window.location.pathname + window.location.search);
 		document.title = "Germán Ruiz · Portfolio";
