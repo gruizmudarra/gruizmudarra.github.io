@@ -803,21 +803,32 @@ body::before {
 .hero-shapes { position: absolute; inset: 0; pointer-events: none; }
 .hero-shapes .icon {
   position: absolute; top: 0; left: 0; display: block;
+  width: calc(var(--s) * var(--icon-scale, 1));
+  height: calc(var(--s) * var(--icon-scale, 1));
   color: var(--c); opacity: 0.32; will-change: transform;
 }
 .hero-shapes .icon svg { width: 100%; height: 100%; display: block; }
-.icon.i1 { width: 44px; height: 44px; }
-.icon.i2 { width: 38px; height: 38px; }
-.icon.i3 { width: 34px; height: 34px; }
-.icon.i4 { width: 40px; height: 40px; }
-.icon.i5 { width: 36px; height: 36px; }
-.icon.i6 { width: 40px; height: 40px; }
-.icon.i7 { width: 32px; height: 32px; }
-.icon.i8 { width: 38px; height: 38px; }
-.icon.i9 { width: 34px; height: 34px; }
-.icon.i10 { width: 42px; height: 42px; }
-.icon.i11 { width: 36px; height: 36px; }
-.icon.i12 { width: 40px; height: 40px; }
+.icon.i1 { --s: 44px; }
+.icon.i2 { --s: 38px; }
+.icon.i3 { --s: 34px; }
+.icon.i4 { --s: 40px; }
+.icon.i5 { --s: 36px; }
+.icon.i6 { --s: 40px; }
+.icon.i7 { --s: 32px; }
+.icon.i8 { --s: 38px; }
+.icon.i9 { --s: 34px; }
+.icon.i10 { --s: 42px; }
+.icon.i11 { --s: 36px; }
+.icon.i12 { --s: 40px; }
+
+/* En móvil el contenido apila y ocupa casi todo el hero: los iconos dejan de
+   esquivarlo (ver hero-icons.ts) y pasan por detrás, así que bajan de opacidad
+   para no competir con el texto. La mitad se retira para no saturar. */
+@media (max-width: 860px) {
+  .hero-shapes { --icon-scale: 0.8; }
+  .hero-shapes .icon { opacity: 0.13; }
+  .hero-shapes .icon:nth-child(n + 7) { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .brand .dot { animation: none; }

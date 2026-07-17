@@ -7,6 +7,7 @@ interface IconState {
 	w: number;
 	h: number;
 	speed: number;
+	placed: boolean;
 }
 
 interface Rect {
@@ -20,7 +21,13 @@ interface Rect {
 // nunca queden pegados a las letras.
 const TEXT_PADDING = 14;
 
-function getTextObstacle(container: HTMLElement, textEl: HTMLElement): Rect {
+// Por debajo de este ancho el contenido apila en una columna y ocupa ~93% del
+// hero: esquivarlo dejaría a los iconos aplastados contra los bordes. En móvil
+// pasan por detrás del contenido (más tenues, vía CSS) en vez de rebotar en él.
+const OBSTACLE_MIN_WIDTH = 860;
+
+function getTextObstacle(container: HTMLElement, textEl: HTMLElement): Rect | null {
+	if (window.innerWidth < OBSTACLE_MIN_WIDTH) return null;
 	const c = container.getBoundingClientRect();
 	const t = textEl.getBoundingClientRect();
 	return {
@@ -66,7 +73,8 @@ function resolveIconCollision(a: IconState, b: IconState) {
 // de menor solape (vector de traslación mínima). Así siempre sale por el borde
 // más cercano con un desplazamiento pequeño — nada de teletransportarlo al
 // lado opuesto, que era lo que provocaba los "saltos" ocasionales.
-function resolveObstacleCollision(s: IconState, obstacle: Rect) {
+function resolveObstacleCollision(s: IconState, obstacle: Rect | null) {
+	if (!obstacle) return;
 	const dx = s.x + s.w / 2 - (obstacle.x + obstacle.w / 2);
 	const dy = s.y + s.h / 2 - (obstacle.y + obstacle.h / 2);
 	const overlapX = s.w / 2 + obstacle.w / 2 - Math.abs(dx);
@@ -103,31 +111,66 @@ export function initHeroIcons() {
 	const icons = [...container.querySelectorAll<HTMLElement>(".icon")];
 	if (!icons.length) return;
 
-	let bounds = container.getBoundingClientRect();
-	let obstacle = getTextObstacle(container, textEl);
+	const states: IconState[] = icons.map((el) => ({
+		el,
+		x: 0,
+		y: 0,
+		vx: 0,
+		vy: 0,
+		w: 0,
+		h: 0,
+		speed: 16 + Math.random() * 14, // px/s
+		placed: false,
+	}));
+
+	let bounds = { w: 0, h: 0 };
+	let obstacle: Rect | null = null;
+	// Los iconos ocultos por CSS (móvil) miden 0: quedan fuera de la simulación.
+	let active: IconState[] = [];
 
 	// Reparto homogéneo: una celda de rejilla por icono (dimensionada según el
 	// aspect ratio del hero) en vez de puro azar, que tiende a amontonar.
-	const aspect = bounds.width / bounds.height || 1;
-	const cols = Math.max(1, Math.round(Math.sqrt(icons.length * aspect)));
-	const rows = Math.max(1, Math.ceil(icons.length / cols));
-	const cellW = bounds.width / cols;
-	const cellH = bounds.height / rows;
-
-	const states: IconState[] = icons.map((el, i) => {
-		const w = el.offsetWidth;
-		const h = el.offsetHeight;
-		const cellX = (i % cols) * cellW;
-		const cellY = Math.floor(i / cols) * cellH;
-		const x = cellX + Math.random() * Math.max(cellW - w, 0);
-		const y = cellY + Math.random() * Math.max(cellH - h, 0);
+	function place(s: IconState, i: number, total: number) {
+		const aspect = bounds.w / bounds.h || 1;
+		const cols = Math.max(1, Math.round(Math.sqrt(total * aspect)));
+		const cellW = bounds.w / cols;
+		const cellH = bounds.h / Math.max(1, Math.ceil(total / cols));
+		s.x = (i % cols) * cellW + Math.random() * Math.max(cellW - s.w, 0);
+		s.y = Math.floor(i / cols) * cellH + Math.random() * Math.max(cellH - s.h, 0);
 		const angle = Math.random() * Math.PI * 2;
-		const speed = 16 + Math.random() * 14; // px/s
-		const s: IconState = { el, x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, w, h, speed };
+		s.vx = Math.cos(angle) * s.speed;
+		s.vy = Math.sin(angle) * s.speed;
+		s.placed = true;
 		resolveObstacleCollision(s, obstacle);
-		el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0)`;
-		return s;
+	}
+
+	// Único punto donde se lee el layout. Lo dispara un ResizeObserver, así que
+	// cubre los cambios de alto que no emiten "resize" (swap de webfonts, carga
+	// de la foto) sin medir en cada frame.
+	function measure() {
+		const c = container!.getBoundingClientRect();
+		bounds = { w: c.width, h: c.height };
+		obstacle = getTextObstacle(container!, textEl!);
+		for (const s of states) {
+			s.w = s.el.offsetWidth;
+			s.h = s.el.offsetHeight;
+		}
+		active = states.filter((s) => s.w > 0);
+		active.forEach((s, i) => {
+			// Al ensanchar la ventana aparecen iconos que nunca se colocaron.
+			if (!s.placed) place(s, i, active.length);
+		});
+	}
+
+	measure();
+	active.forEach((s, i) => {
+		if (!s.placed) place(s, i, active.length);
+		s.el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0)`;
 	});
+
+	const ro = new ResizeObserver(measure);
+	ro.observe(container);
+	ro.observe(textEl);
 
 	// Con movimiento reducido: una única disposición estática, sin bucle de animación.
 	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -138,16 +181,12 @@ export function initHeroIcons() {
 	function tick(now: number) {
 		const dt = Math.min((now - last) / 1000, 0.05);
 		last = now;
-		// Re-medir cada frame (no solo en resize): el alto del hero cambia con
-		// el swap de webfonts, la carga de la foto, etc., sin disparar "resize".
-		bounds = container!.getBoundingClientRect();
-		obstacle = getTextObstacle(container!, textEl!);
-		for (const s of states) {
+		for (const s of active) {
 			s.x += s.vx * dt;
 			s.y += s.vy * dt;
 
-			const limitX = Math.max(bounds.width - s.w, 0);
-			const limitY = Math.max(bounds.height - s.h, 0);
+			const limitX = Math.max(bounds.w - s.w, 0);
+			const limitY = Math.max(bounds.h - s.h, 0);
 
 			if (s.x <= 0) {
 				s.x = 0;
@@ -169,13 +208,13 @@ export function initHeroIcons() {
 			s.y = Math.min(Math.max(s.y, 0), limitY);
 		}
 
-		for (let i = 0; i < states.length; i++) {
-			for (let j = i + 1; j < states.length; j++) {
-				resolveIconCollision(states[i], states[j]);
+		for (let i = 0; i < active.length; i++) {
+			for (let j = i + 1; j < active.length; j++) {
+				resolveIconCollision(active[i], active[j]);
 			}
 		}
 
-		for (const s of states) {
+		for (const s of active) {
 			// Renormalizar la velocidad a la propia de cada icono: los choques
 			// solo cambian la dirección, nunca frenan (energía constante por icono).
 			const sp = Math.hypot(s.vx, s.vy);
