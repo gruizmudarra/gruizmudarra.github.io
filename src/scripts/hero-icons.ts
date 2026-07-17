@@ -108,7 +108,9 @@ export function initHeroIcons() {
 	const textEl = document.querySelector<HTMLElement>(".hero-grid");
 	if (!container || !textEl) return;
 
-	const icons = [...container.querySelectorAll<HTMLElement>(".icon")];
+	// Excluir iconos ocultos en móvil (display:none): offsetWidth 0 rompería el
+	// reparto en grid (celdas vacías) y las colisiones. Física solo en visibles.
+	const icons = [...container.querySelectorAll<HTMLElement>(".icon")].filter((el) => el.offsetWidth > 0);
 	if (!icons.length) return;
 
 	const states: IconState[] = icons.map((el) => ({

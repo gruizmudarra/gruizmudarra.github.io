@@ -5,7 +5,7 @@ export function initDetailView() {
 	const panels = [...document.querySelectorAll<HTMLElement>(".detail-panel")];
 	if (!detailView || !detailScroll || !detailNavTitle || !panels.length) return;
 
-	function openDetail(i: number) {
+	function openDetail(i: number, push = true) {
 		const panel = panels[i];
 		if (!panel) return;
 		panels.forEach((p) => {
@@ -21,7 +21,7 @@ export function initDetailView() {
 		detailView!.inert = false;
 		document.body.style.overflow = "hidden";
 
-		history.pushState({ project: i }, "", `#proyecto-${i}`);
+		if (push) history.pushState({ project: i }, "", `#proyecto-${i}`);
 		document.title = `${title} · Germán Ruiz`;
 	}
 
@@ -69,7 +69,7 @@ export function initDetailView() {
 		const i = parseInt(m[1], 10);
 		if (panels[i]) {
 			history.replaceState({ project: i }, "", window.location.href);
-			openDetail(i);
+			openDetail(i, false);
 		}
 	}
 }

@@ -827,7 +827,9 @@ body::before {
 @media (max-width: 860px) {
   .hero-shapes { --icon-scale: 0.8; }
   .hero-shapes .icon { opacity: 0.13; }
-  .hero-shapes .icon:nth-child(n + 7) { display: none; }
+  /* Dejar 6 iconos representativos (uno por área): chip, engranaje, robot,
+     ojo, wifi, nube. Ocultar el resto en móvil. */
+  .icon.i2, .icon.i3, .icon.i4, .icon.i6, .icon.i7, .icon.i12 { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
