@@ -19,7 +19,7 @@ There is no test suite or linter configured. `npm run astro check` is the closes
 
 ## Architecture
 
-The entire site is one page (`src/pages/index.astro`) composed of section components rendered in order: `Nav`, `Hero`, `About`, `Skills`, `Timeline` (Experiencia), `Projects`, `Timeline` (Educación), `Contact`, `Footer`, plus the `ProjectDetail` overlay appended at the end of the document.
+The entire site is one page (`src/pages/index.astro`) composed of section components rendered in order: `Nav`, `Hero`, `About`, `Skills`, `Timeline` (Experiencia), `Timeline` (Educación), `Projects`, `Contact`, `Footer`, plus the `ProjectDetail` overlay appended at the end of the document.
 
 - **`src/content/projects/*.md`**: the single source of truth for project content — one markdown file per project, defined as an Astro content collection (`projects`) in `src/content.config.ts` with a Zod schema (`featured`, `order`, `title`, `kicker`, `short`, `tags`, `links` in frontmatter; the lead paragraph and `## `-headed sections in the body). Components load it via `getCollection("projects")` sorted by `data.order` — the explicit `order` field (mirrored in the `NN-slug.md` filenames) defines carousel order and keeps the index-based `#proyecto-N` deep links stable. `Projects.astro` renders the `featured` ones into a carousel and the rest into a "más proyectos" list, both at build time. `ProjectDetail.astro` renders one hidden `.detail-panel` per project (body markdown via `render()`/`<Content />` into `.detail-prose`, styled in `theme.css`) so detail content is present in the DOM/SEO-indexable without JS; a client script only toggles which panel is visible.
 - **`Timeline.astro`** is a generic component (`items` prop) reused for both the Experiencia and Educación sections — it owns its own `<section id=... >` wrapper so callers just pass `id`/`idx`/`heading`/`items`. Color alternation on `.place` comes from `theme.css` selectors scoped to `#experiencia`/`#educacion`, not from component props.
@@ -32,10 +32,10 @@ The entire site is one page (`src/pages/index.astro`) composed of section compon
 
 ## Pending content
 
-Several sections still carry literal placeholder content ported from the design handoff, by design (not a bug to fix silently — confirm with the user before replacing):
-- Two of three Experiencia entries and one of two Educación entries in `src/pages/index.astro` (marked `placeholder: true`).
-- 6 of the 11 files in `src/content/projects/` have "Placeholder — reemplaza con tu proyecto real." as their entire body.
-- The nav "Descargar CV" button (`Nav.astro`) links to `#` — no CV PDF exists in `public/` yet.
+- `src/content/projects/` holds only `01-adir.md` — the other 10 projects from the design handoff were fictional and were deleted (July 2026). The user is writing real project entries (kiconex/INTARCON work, TFM 5G+ROS, UMA Garage); new content must come from the user, never invented.
+- The carousel arrows/dots in `Projects.astro` only render with 2+ featured projects.
+- There is deliberately no "Descargar CV" button (removed from `Nav.astro`) — the user chose not to publish a CV.
+- The user's GitHub is `gruizmudarra` (old username `grob0` still 301-redirects; don't use it in links).
 
 ## Design handoff history
 

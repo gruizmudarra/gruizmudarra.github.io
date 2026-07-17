@@ -6,8 +6,7 @@ kicker: "Robótica · Visión · TFG"
 short: "Sistema que permite a un coche autónomo a escala 1:10 reconocer el escenario del circuito y planificar su trayectoria en tiempo real."
 tags: ["ROS 1", "Gazebo", "Computer Vision", "C++", "Bézier / Splines", "Control proporcional"]
 links:
-  - ["GitHub", "https://github.com/grob0/adir"]
-  - ["Artículo", "https://gruizmudarra.github.io/blog/adir/"]
+  - ["GitHub", "https://github.com/gruizmudarra/adir"]
 ---
 
 Trabajo Fin de Grado desarrollado en el Autonomous Driving Challenge (UPC · CARNET · SEAT). Dos años construyendo el stack de toma de decisiones para un vehículo autónomo a escala en un circuito urbano con intersecciones y rotondas.

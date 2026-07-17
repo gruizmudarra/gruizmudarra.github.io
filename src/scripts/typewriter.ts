@@ -1,8 +1,8 @@
 const ROLES = [
-	"Ingeniero en Mecatrónica",
-	"Desarrollador de firmware en C & Rust",
-	"Especialista en visión por computador",
-	"Constructor de sistemas IoT",
+	"ingeniero en mecatrónica",
+	"desarrollador de firmware en C & Rust",
+	"constructor de sistemas IoT",
+	"ingeniero de datos y machine learning",
 ];
 
 export function initTypewriter(elId: string) {

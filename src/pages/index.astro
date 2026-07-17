@@ -12,40 +12,37 @@ import Footer from "../components/Footer.astro";
 
 const experiencia = [
 	{
-		when: "2018 — 2020",
-		title: "Autonomous Driving Challenge",
-		place: "Equipo universitario · UPC · CARNET · SEAT",
-		body: "Durante dos años desarrollé sistemas de conducción autónoma para un coche eléctrico a escala 1:10 en una competición interuniversitaria, enfrentando un circuito urbano con intersecciones y rotondas.",
+		when: "2021 — act.",
+		title: "Ingeniero de I+D · Embebido, IoT y ML",
+		place: "INTARCON (kiconex)",
+		body: "IoT industrial para sistemas de refrigeración, climatización, energía y transporte. Mantengo el stack embebido completo de una flota de 800+ instalaciones conectadas y construyo la capa de datos que las analiza, del cálculo de métricas al mantenimiento predictivo en producción.",
 	},
 	{
-		when: "AAAA — AAAA",
-		title: "Puesto · Empresa",
-		place: "Reemplazar con tu experiencia (LinkedIn)",
-		body: "Añade aquí tu rol más reciente: responsabilidades, tecnologías y un logro medible.",
-		placeholder: true,
-	},
-	{
-		when: "AAAA — AAAA",
-		title: "Puesto · Empresa",
-		place: "Reemplazar con tu experiencia (LinkedIn)",
-		body: "Otro puesto o prácticas relevantes. Mantén las descripciones cortas y orientadas a resultados.",
-		placeholder: true,
+		when: "2020 — 2021",
+		title: "Ingeniero de robótica · Visión y navegación",
+		place: "UMA Garage Team (voluntariado)",
+		body: "Desarrollé la percepción y la navegación de un coche autónomo a escala 1:10 para una competición interuniversitaria: clasificación de señales, detección de semáforos y navegación local en cruces y rotondas.",
 	},
 ];
 
 const educacion = [
 	{
-		when: "Grado",
-		title: "Ingeniería en Mecatrónica",
-		place: "Universidad · Nombre",
-		body: "Trabajo Fin de Grado: planificación de trayectorias y toma de decisiones para un vehículo autónomo en intersecciones (proyecto ADIR).",
+		when: "2025 — 2026",
+		title: "Experto Universitario en Aprendizaje Automático Avanzado en Python",
+		place: "Universidad de Málaga",
+		body: "Posgrado de 180 h: análisis de datos multivariante, aprendizaje supervisado y no supervisado, y deep learning.",
 	},
 	{
-		when: "AAAA — AAAA",
-		title: "Formación adicional",
-		place: "Institución · Nombre",
-		body: "Cursos, certificaciones o másteres relevantes. Edita o elimina esta entrada.",
-		placeholder: true,
+		when: "2020 — 2021",
+		title: "Máster Universitario en Ingeniería Mecatrónica",
+		place: "Universidad de Málaga",
+		body: "TFM: Integración de sensores 5G con ROS para misiones de respuesta a emergencias.",
+	},
+	{
+		when: "2016 — 2020",
+		title: "Grado en Ingeniería Electrónica, Robótica y Mecatrónica",
+		place: "Universidad de Málaga",
+		body: "TFG: Circulación autónoma de un coche a escala 1/10 en cruces y rotondas utilizando ROS y Gazebo.",
 	},
 ];
 ---
@@ -56,9 +53,9 @@ const educacion = [
 		<Hero />
 		<About />
 		<Skills />
-		<Timeline id="experiencia" idx="03 — Experiencia" heading="Experiencia" items={experiencia} />
+		<Timeline id="experiencia" idx="03 — Experiencia" heading="Experiencia" items={experiencia} alt={true} />
+		<Timeline id="educacion" idx="04 — Educación" heading="Educación" items={educacion} alt={false} />
 		<Projects />
-		<Timeline id="educacion" idx="05 — Educación" heading="Formación" items={educacion} />
 		<Contact />
 	</main>
 	<Footer />
