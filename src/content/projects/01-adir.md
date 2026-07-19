@@ -13,12 +13,12 @@ Trabajo Fin de Grado desarrollado en el Autonomous Driving Challenge (UPC · CAR
 
 ## El problema
 
-El coche seguía líneas pintadas en el suelo mediante visión por computador, pero carecía de lógica para actuar en intersecciones: cruces, rotondas e incorporaciones. Sin ese sistema, el vehículo se bloqueaba o tomaba rutas incorrectas.
+El coche sabía seguir una línea pintada en el suelo mediante visión por computador, y mientras el circuito fuera un trazado continuo aquello funcionaba. El problema aparecía en las intersecciones: en un cruce, una rotonda o una incorporación deja de haber una única línea que seguir, de manera que el vehículo se bloqueaba o tomaba la salida equivocada. Faltaba, en el fondo, la capa que decide.
 
 ## La solución
 
-Desarrollé un nodo ROS que clasifica el contexto del circuito combinando odometría y la geometría de las líneas detectadas. Al identificar un cruce o rotonda, activa un planificador específico que genera trayectorias suaves con curvas de Bézier y splines. Un segundo nodo sigue esa trayectoria con un controlador proporcional de orientación.
+Desarrollé un nodo ROS que clasifica en qué parte del circuito se encuentra el coche combinando la odometría con la geometría de las líneas detectadas. Cuando reconoce un cruce o una rotonda, activa un planificador específico que genera la trayectoria con curvas de Bézier y splines, con el fin de que el paso por la intersección sea suave y no una sucesión de tramos rectos. Un segundo nodo se encarga de seguir esa trayectoria mediante un controlador proporcional de orientación.
 
 ## Resultado
 
-El coche completó el circuito de forma totalmente autónoma, tomando decisiones coherentes en cada intersección. Implementado en ROS 1 y validado sobre el simulador Gazebo.
+El coche completó el circuito de forma totalmente autónoma y tomando decisiones coherentes en cada intersección. Todo se implementó sobre ROS 1 y se validó en el simulador Gazebo.
