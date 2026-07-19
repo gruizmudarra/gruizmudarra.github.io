@@ -1,6 +1,6 @@
 const ROLES = [
 	"ingeniero en mecatrónica",
-	"desarrollador de firmware en C & Rust",
+	"desarrollador de firmware y backend en C & Rust",
 	"constructor de sistemas IoT",
 	"ingeniero de datos y machine learning",
 ];
