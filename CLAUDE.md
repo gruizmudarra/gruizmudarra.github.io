@@ -9,13 +9,13 @@ Personal single-page portfolio for Germán Ruiz (mechatronics engineer — robot
 ## Commands
 
 ```sh
-npm run dev       # start local dev server at localhost:4321
-npm run build     # type-check (astro check) + build to ./dist/
-npm run preview   # preview the production build locally
-npm run astro ...  # run any Astro CLI command, e.g. `npm run astro check`
+bun run dev       # start local dev server at localhost:4321
+bun run build     # type-check (astro check) + build to ./dist/
+bun run preview   # preview the production build locally
+bun run astro ...  # run any Astro CLI command, e.g. `bun run astro check`
 ```
 
-There is no test suite or linter configured. `npm run astro check` is the closest thing to CI verification available locally (it runs the same type-checking the build performs).
+There is no test suite or linter configured. `bun run astro check` is the closest thing to CI verification available locally (it runs the same type-checking the build performs).
 
 ## Architecture
 
